@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juegos de aprendizaje por refuerzo</title>
+  <style>
+    /* Página de inicio: solo enlaza los juegos (cada uno vive en su carpeta). */
+    body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: #f4f6fb; color: #1f2633; }
+    header { padding: 48px 24px 64px; text-align: center; background: linear-gradient(120deg, #3a4bb8, #6b5ce0 50%, #2f9fd8); color: white; }
+    header h1 { margin: 0 0 8px; font-size: 2.1rem; }
+    header p { margin: 0 auto; max-width: 640px; opacity: .92; }
+    main { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; max-width: 900px; margin: -24px auto 40px; padding: 0 20px; }
+    a.juego { display: block; background: white; border-radius: 18px; padding: 24px; text-decoration: none; color: inherit;
+              box-shadow: 0 10px 28px rgba(30, 40, 90, .1); transition: transform .15s, box-shadow .15s; }
+    a.juego:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(30, 40, 90, .16); }
+    .icono { font-size: 2.6rem; }
+    h2 { margin: 8px 0 6px; }
+    p { line-height: 1.5; color: #4d5668; }
+    .etiquetas span { display: inline-block; background: #eef1fb; color: #3a4bb8; border-radius: 999px; padding: 3px 10px; font-size: .8rem; margin: 2px 4px 0 0; }
+    footer { text-align: center; color: #7a8294; font-size: .85rem; padding-bottom: 30px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤖 Juegos de aprendizaje por refuerzo</h1>
+    <p>Mira a un agente aprender desde cero: cómo explora, cómo se equivoca y cómo corrige sus valores Q en cada paso.</p>
+  </header>
+  <main>
+    <a class="juego" href="lago-congelado/">
+      <div class="icono">🐧</div>
+      <h2>Lago congelado</h2>
+      <p>Un pingüino cruza un lago lleno de agujeros. El hielo resbala, así que aprende rutas seguras.</p>
+      <div class="etiquetas"><span>Q-Learning</span><span>SARSA</span><span>Tabla Q</span><span>Ambiente con azar</span></div>
+    </a>
+    <a class="juego" href="dots-and-boxes/">
+      <div class="icono">🔲</div>
+      <h2>Dots and Boxes</h2>
+      <p>Juega contra una IA en tableros de 3×3, 6×6 y 9×9. Aprende qué jugadas convienen y nunca regalar cadenas.</p>
+      <div class="etiquetas"><span>Aproximación lineal</span><span>Autojuego</span><span>Tú contra la IA</span></div>
+    </a>
+  </main>
+  <footer>HTML + JavaScript · sin servidor · listo para GitHub Pages</footer>
+</body>
+</html>

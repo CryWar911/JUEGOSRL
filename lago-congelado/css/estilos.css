@@ -1,0 +1,145 @@
+/* =====================================================================
+   ESTILOS · Lago congelado (tema hielo)
+   ===================================================================== */
+:root {
+  --fondo: #eef6fb;
+  --tarjeta: #ffffff;
+  --texto: #1d2b3a;
+  --suave: #63748a;
+  --borde: #d6e4ef;
+  --primario: #2f7fd1;
+  --primario-oscuro: #1f5fa3;
+  --verde: #2fa86b;
+  --rojo: #d9534f;
+  --oro: #e8a317;
+  --sombra: 0 6px 20px rgba(30, 70, 110, 0.08);
+  --radio: 16px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+/* ---------- cabecera ---------- */
+.cabecera {
+  display: flex; gap: 20px; align-items: center;
+  padding: 18px 28px;
+  background: linear-gradient(120deg, #1f5fa3, #46a6e6 60%, #9fd8f5);
+  color: white;
+}
+.cabecera h1 { margin: 0; font-size: 1.7rem; }
+.cabecera p { margin: 4px 0 0; opacity: .92; }
+.volver {
+  color: white; text-decoration: none; font-weight: 600;
+  background: rgba(255,255,255,.18); padding: 8px 14px; border-radius: 999px;
+}
+.volver:hover { background: rgba(255,255,255,.3); }
+
+/* ---------- distribución ---------- */
+.contenido {
+  display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px;
+  padding: 20px 28px; max-width: 1300px; margin: 0 auto;
+}
+@media (max-width: 980px) { .contenido { grid-template-columns: 1fr; padding: 14px; } }
+.columna-tablero, .columna-panel { display: flex; flex-direction: column; gap: 16px; }
+
+.tarjeta {
+  background: var(--tarjeta); border-radius: var(--radio); box-shadow: var(--sombra);
+  padding: 16px 18px; border: 1px solid var(--borde);
+}
+.tarjeta h2 { font-size: 1.02rem; margin: 0 0 12px; }
+
+/* ---------- tablero ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.chip {
+  background: #eaf3fb; border: 1px solid var(--borde); border-radius: 999px;
+  padding: 5px 12px; font-size: .88rem; color: var(--suave);
+}
+.chip b { color: var(--texto); }
+#chipModo { background: var(--primario); color: white; border-color: transparent; font-weight: 600; }
+
+.marco-lienzo { width: 100%; max-width: 620px; margin: 0 auto; aspect-ratio: 1 / 1; }
+#lienzo { width: 100%; height: 100%; display: block; border-radius: 12px; }
+
+.leyenda { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 12px 0 4px; color: var(--suave); font-size: .88rem; }
+.cuadro { display: inline-block; width: 14px; height: 14px; border-radius: 4px; vertical-align: -2px; margin-right: 4px; }
+.cuadro.inicio { background: #fff3c4; border: 1px solid #e8c95a; }
+.cuadro.hielo { background: #d8efff; border: 1px solid #a9d3f2; }
+.cuadro.agujero { background: #12355b; }
+.cuadro.meta { background: #c9f1d8; border: 1px solid #6fd39b; }
+
+.mensaje {
+  margin-top: 10px; padding: 10px 14px; border-radius: 12px;
+  background: #f3f8fc; border: 1px dashed var(--borde); text-align: center; min-height: 44px;
+}
+.flechas { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 12px; }
+.flechas div { display: flex; gap: 6px; }
+.flechas button {
+  width: 54px; height: 44px; font-size: 1.3rem; border-radius: 10px; border: 1px solid var(--borde);
+  background: white; cursor: pointer;
+}
+.flechas button:hover { background: #eaf3fb; }
+
+/* ---------- panel: controles ---------- */
+label { display: block; font-size: .9rem; color: var(--suave); margin-bottom: 10px; }
+select {
+  width: 100%; margin-top: 4px; padding: 8px 10px; border-radius: 10px;
+  border: 1px solid var(--borde); background: white; font-size: .92rem; color: var(--texto);
+}
+.deslizador { margin-bottom: 10px; }
+.deslizador span { display: flex; justify-content: space-between; font-size: .9rem; color: var(--suave); }
+.deslizador b { color: var(--texto); }
+input[type=range] { width: 100%; accent-color: var(--primario); }
+.interruptor { display: flex; align-items: center; gap: 8px; color: var(--texto); cursor: pointer; }
+.interruptor input { width: 18px; height: 18px; accent-color: var(--primario); }
+
+.botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.boton {
+  padding: 10px 8px; border-radius: 12px; border: 1px solid var(--borde);
+  background: white; font-size: .92rem; cursor: pointer; text-align: center; color: var(--texto);
+  margin: 0; transition: transform .05s, background .15s;
+}
+.boton:hover { background: #eaf3fb; }
+.boton:active { transform: scale(.97); }
+.boton.principal { background: var(--primario); color: white; border-color: transparent; font-weight: 600; }
+.boton.principal:hover { background: var(--primario-oscuro); }
+.boton.peligro { color: var(--rojo); }
+.boton.secundario { color: var(--suave); }
+.boton.activo { outline: 3px solid rgba(47,127,209,.35); }
+.tarjeta > .boton { width: 100%; }
+
+/* ---------- progreso ---------- */
+.progreso { height: 10px; background: #e6eef5; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+#barraProgreso { height: 100%; width: 0; background: linear-gradient(90deg, var(--verde), #7ad6a3); transition: width .2s; }
+.estadisticas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.estadisticas div { background: #f3f8fc; border-radius: 10px; padding: 8px 10px; }
+.estadisticas span { display: block; font-size: .78rem; color: var(--suave); }
+.estadisticas b { font-size: 1.15rem; }
+.grafica { width: 100%; height: 160px; display: block; }
+
+/* ---------- qué piensa / fórmula ---------- */
+.pensamiento { display: grid; gap: 8px; }
+.fila-q { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 10px; font-size: .92rem; }
+.barra-q { height: 16px; background: #eef3f7; border-radius: 8px; position: relative; overflow: hidden; }
+.barra-q i { position: absolute; top: 0; bottom: 0; border-radius: 8px; }
+.fila-q.elegida { font-weight: 700; }
+.insignia { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .82rem; font-weight: 600; margin-right: 6px; }
+.insignia.explora { background: #fff1d6; color: #a86a00; }
+.insignia.explota { background: #dff5e8; color: #1d7a4b; }
+.insignia.resbala { background: #fde2e1; color: #a33; }
+.nota { color: var(--suave); font-size: .88rem; }
+
+.formula { font-size: .95rem; line-height: 1.7; }
+.formula .ecuacion {
+  font-family: Consolas, "Cascadia Mono", monospace; background: #f3f8fc; border-radius: 10px;
+  padding: 10px 12px; white-space: normal; overflow-wrap: anywhere; margin-bottom: 6px;
+}
+.formula .num { color: var(--primario-oscuro); font-weight: 700; }
+.formula .rec { color: var(--verde); font-weight: 700; }
+.formula .err { color: var(--oro); font-weight: 700; }
+
+.pie { text-align: center; color: var(--suave); font-size: .85rem; padding: 10px 0 24px; }

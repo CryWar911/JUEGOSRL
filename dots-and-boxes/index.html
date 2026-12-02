@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dots and Boxes · Aprendizaje por refuerzo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera">
+    <a class="volver" href="../index.html">← Juegos</a>
+    <div>
+      <h1>🔲 Dots and Boxes</h1>
+      <p>Traza líneas, cierra cajas y gana. La IA aprende <b>qué tipo de jugada conviene</b> con aproximación lineal de Q.</p>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- ===================== COLUMNA IZQUIERDA: tablero y explicación ===================== -->
+    <section class="columna-tablero">
+      <div class="tarjeta">
+        <div class="marcador">
+          <div class="jugador j1" id="marcador1"><span id="nombre1">Jugador 1</span><b id="puntos1">0</b></div>
+          <div class="turno" id="turno">Turno</div>
+          <div class="jugador j2" id="marcador2"><span id="nombre2">Jugador 2</span><b id="puntos2">0</b></div>
+        </div>
+        <div class="marco-lienzo"><canvas id="lienzo"></canvas></div>
+        <div class="mensaje" id="mensaje">Haz clic entre dos puntos para trazar una línea.</div>
+        <div class="opciones-vista">
+          <label class="interruptor"><input type="checkbox" id="chkQ"> Colorear líneas libres según su valor Q</label>
+          <label class="interruptor"><input type="checkbox" id="chkNumeros"> Mostrar el número Q</label>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>🧠 Qué está pensando la IA (sus mejores opciones)</h2>
+        <div id="pensamiento" class="pensamiento"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>📐 Cómo aprende (con los números reales de la última actualización)</h2>
+        <div id="formula" class="formula"></div>
+      </div>
+    </section>
+
+    <!-- ===================== COLUMNA DERECHA: controles, pesos y progreso ===================== -->
+    <aside class="columna-panel">
+      <div class="tarjeta">
+        <h2>🎲 Partida</h2>
+        <label>Tamaño del tablero
+          <select id="selTamano">
+            <option value="3">3 × 3 cajas</option>
+            <option value="6">6 × 6 cajas</option>
+            <option value="9">9 × 9 cajas</option>
+          </select>
+        </label>
+        <div class="dos">
+          <label>Jugador 1 <select id="selJ1"></select></label>
+          <label>Jugador 2 <select id="selJ2"></select></label>
+        </div>
+        <div class="deslizador"><span>Velocidad de la IA <b id="vVelocidad"></b></span><input type="range" id="inVelocidad" min="1" max="31" value="4"></div>
+        <label class="interruptor"><input type="checkbox" id="chkAprendeJugando"> La IA aprende mientras juega contigo</label>
+        <button class="boton principal" id="btnNueva">▶ Nueva partida</button>
+      </div>
+
+      <div class="tarjeta">
+        <h2>🎛️ Entrenamiento</h2>
+        <div class="dos">
+          <label>Entrenar en
+            <select id="selTamanoEntreno">
+              <option value="3">3 × 3 (rápido)</option>
+              <option value="6">6 × 6</option>
+              <option value="9">9 × 9 (lento)</option>
+            </select>
+          </label>
+          <label>Contra
+            <select id="selRival">
+              <option value="mezcla">Mezcla (sí misma + básico)</option>
+              <option value="ia">Sí misma</option>
+              <option value="basico">Básico</option>
+              <option value="aleatorio">Aleatorio</option>
+            </select>
+          </label>
+        </div>
+        <div class="deslizador"><span>Épocas (partidas) <b id="vEpocas"></b></span><input type="range" id="inEpocas" min="1" max="7" value="4"></div>
+        <div class="deslizador"><span>α aprendizaje <b id="vAlpha"></b></span><input type="range" id="inAlpha" min="0.001" max="0.1" step="0.001" value="0.02"></div>
+        <div class="deslizador"><span>γ descuento <b id="vGamma"></b></span><input type="range" id="inGamma" min="0.5" max="1" step="0.01" value="0.9"></div>
+        <div class="deslizador"><span>ε inicial <b id="vEpsilon"></b></span><input type="range" id="inEpsilon" min="0" max="1" step="0.05" value="0.3"></div>
+        <div class="deslizador"><span>Decaimiento de ε <b id="vDecaimiento"></b></span><input type="range" id="inDecaimiento" min="0.99" max="0.9999" step="0.0001" value="0.998"></div>
+        <div class="botones">
+          <button class="boton principal" id="btnEntrenar">⚡ Entrenar</button>
+          <button class="boton" id="btnVerEntreno">👀 Ver entrenamiento</button>
+          <button class="boton" id="btnEvaluar">🏁 Evaluar</button>
+          <button class="boton peligro" id="btnDetener">⏹ Detener</button>
+          <button class="boton secundario" id="btnReiniciar">🧽 Reiniciar pesos</button>
+          <button class="boton secundario" id="btnGuardar">💾 Guardar</button>
+          <label class="boton secundario">📂 Cargar<input type="file" id="inCargar" accept=".json" hidden></label>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>📊 Progreso</h2>
+        <div class="progreso"><div id="barraProgreso"></div></div>
+        <div class="estadisticas">
+          <div><span>Partidas</span><b id="stPartidas">0</b></div>
+          <div><span>ε actual</span><b id="stEpsilon">0.30</b></div>
+          <div><span>Victorias (últ. 100)</span><b id="stVictorias">0%</b></div>
+          <div><span>Diferencia media</span><b id="stDiferencia">0</b></div>
+        </div>
+        <div class="evaluacion" id="evaluacion">Pulsa <b>Evaluar</b> para medir a la IA contra los rivales fijos.</div>
+        <canvas id="grafica" class="grafica"></canvas>
+      </div>
+
+      <div class="tarjeta">
+        <h2>⚖️ Pesos aprendidos (lo que la IA valora)</h2>
+        <div id="pesos" class="pesos"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="pie">Aprendizaje por refuerzo · Dots and Boxes · HTML + JavaScript, sin instalar nada</footer>
+
+  <!-- Orden: reglas del juego -> aprendizaje -> lo visual -->
+  <script src="js/ambiente.js"></script>
+  <script src="js/agente.js"></script>
+  <script src="js/interfaz.js"></script>
+</body>
+</html>
